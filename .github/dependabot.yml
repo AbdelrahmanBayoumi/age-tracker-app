@@ -1,7 +1,7 @@
 version: 2
 updates:
-  # Group npm updates into separate production and development weekly PRs
-  # so devDependency noise does not mix with production fixes.
+  # Group minor/patch npm updates into a single weekly PR and ignore major bumps
+  # to avoid peer-dependency conflicts and breaking framework upgrades.
   - package-ecosystem: npm
     directory: /
     schedule:
@@ -10,12 +10,11 @@ updates:
     open-pull-requests-limit: 5
     commit-message:
       prefix: deps
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
     groups:
-      production:
-        dependency-type: production
-        patterns: ['*']
-      development:
-        dependency-type: development
+      npm:
         patterns: ['*']
 
   - package-ecosystem: github-actions

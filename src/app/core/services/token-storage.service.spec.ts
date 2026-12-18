@@ -25,14 +25,14 @@ describe('TokenStorageService', () => {
 
     expect(service.getAccessToken()).toBe('access-123');
     expect(service.getRefreshToken()).toBe('refresh-456');
-    expect(service.hasTokens()).toBeTrue();
+    expect(service.hasTokens()).toBe(true);
   });
 
   it('should return false for hasTokens when tokens are missing', () => {
-    expect(service.hasTokens()).toBeFalse();
+    expect(service.hasTokens()).toBe(false);
 
     localStorage.setItem('access_token', 'only-access');
-    expect(service.hasTokens()).toBeFalse();
+    expect(service.hasTokens()).toBe(false);
   });
 
   it('should clear tokens correctly', () => {
@@ -41,7 +41,7 @@ describe('TokenStorageService', () => {
 
     expect(service.getAccessToken()).toBeNull();
     expect(service.getRefreshToken()).toBeNull();
-    expect(service.hasTokens()).toBeFalse();
+    expect(service.hasTokens()).toBe(false);
   });
 
   it('should save and retrieve user object as parsed JSON', () => {

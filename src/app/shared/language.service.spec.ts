@@ -18,7 +18,7 @@ describe('LanguageService', () => {
 
     translateService = TestBed.inject(TranslateService);
     documentMock = TestBed.inject(DOCUMENT);
-    spyOn(translateService, 'use').and.returnValue(of({}));
+    vi.spyOn(translateService, 'use').mockReturnValue(of({}));
     service = TestBed.inject(LanguageService);
   });
 

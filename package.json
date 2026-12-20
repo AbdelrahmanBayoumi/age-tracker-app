@@ -33,7 +33,7 @@
     "ng-particles": "^3.12.0",
     "ngx-image-cropper": "^9.1.7",
     "rxjs": "~7.8.2",
-    "sweetalert2": "^11.26.27",
+    "sweetalert2": "^11.26.28",
     "tslib": "^2.9.1",
     "tsparticles-engine": "^2.12.0",
     "tsparticles-slim": "^2.12.0",

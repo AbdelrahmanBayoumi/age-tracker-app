@@ -20,7 +20,6 @@ h2 {
 }
 
 /* draw a line after the content but not the last one */
-/* .birthday-group:not(:last-of-type):after { */
 .birthday-group::after {
   content: '';
   display: block;
@@ -29,9 +28,9 @@ h2 {
   margin-top: 5px;
 }
 
-/* .birthday-group::after:last-child {
+:host(:last-of-type) .birthday-group::after {
   display: none;
-} */
+}
 
 .birthday-group app-birthday-card {
   min-width: 340px;
